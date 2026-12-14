@@ -1,12 +1,12 @@
-# Rewrite rules for Claude 5 (Opus 5.5, Fable 5.1, Opus 5)
+# Rewrite rules (base, every model)
 
-These are the base rules for every Claude 5 model. On Fable 5.2 / Mythos 5.2, `fable-5-2.md` is applied on top and wins where they conflict.
+These are the base rules for every model. One overlay is applied on top (`claude-5.md`, `fable-5-2.md` or `astra-6-3.md`, see SKILL.md) and wins where they conflict. `delegation.md` always applies as well. Most sources below are Anthropic's; the rules they back hold for GPT-6.3 Astra too (see `astra-6-3.md`).
 
 Sources: BP = claude-prompting-best-practices, O55 = prompting-claude-opus-5-5, F51 = prompting-claude-fable-5-1, F5 = prompting-claude-fable-5, O5 = prompting-claude-opus-5 (all under https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/), CC = https://code.claude.com/docs/en/best-practices.
 
 ## What the rewrite is
 
-The rewrite is the same request the user made, restated so a Claude 5 model can act on it well. It contains only what the original prompt supports. Where the original is ambiguous, the rewrite carries an `Assumptions:` line stating the reading chosen. It stays in the user's language.
+The rewrite is the same request the user made, restated so the running model can act on it well and spend little of the user's limits doing it. It contains only what the original prompt supports. Where the original is ambiguous, the rewrite carries an `Assumptions:` line stating the reading chosen. It stays in the user's language.
 
 Length is proportional to the task. A one-line ask becomes three to six lines. A multi-part task becomes a short prose brief. It never becomes a page of sections for a small task.
 
@@ -17,9 +17,10 @@ Length is proportional to the task. A one-line ask becomes three to six lines. A
 3. **Task as an outcome.** State the deliverable, not a step list. Ask for the action, not a suggestion. [BP]
 4. **Scope and non-goals.** What to leave alone. Incidental findings are reported, not fixed. [F5, O5, BP]
 5. **Autonomy and stop conditions.** Proceed on reversible in-scope work. Pause only for destructive or irreversible actions, a real scope change, or input only the user has. [F5, F51]
-6. **Verification.** The concrete command, test, or fixture that proves it works. [CC]
-7. **Output format and length.** Positive phrasing, one line on length. [O5, BP]
-8. **Definition of done.** End only when the deliverable is complete or blocked on input only the user can provide. [F51, O55]
+6. **Execution plan for limits.** Only when `delegation.md` lever 1 or 2 applies to this task: one or two lines naming the part that goes to a subagent, its model and effort, and its output contract. Small and tightly coupled tasks get no such line. [delegation.md]
+7. **Verification.** The concrete command, test, or fixture that proves it works. For work that is not code, name the evidence to look at instead: a screenshot of every slide, every figure traced back to its source, one real run of the automation from start to finish. [CC]
+8. **Output format and length.** Positive phrasing, one line on length. [O5, BP]
+9. **Definition of done.** End only when the deliverable is complete or blocked on input only the user can provide. [F51, O55]
 
 ## Rules
 
@@ -37,13 +38,13 @@ Length is proportional to the task. A one-line ask becomes three to six lines. A
 12. For multistep work, name the early stops that are not wanted and the ones that are. Not wanted: a summary that announces the next step instead of taking it, an offer to carry on, a list of decisions that block nothing. Wanted: input only the user has, or a blocker that is deliberately protected. [O55, F51]
 13. Questions and thinking-out-loud get an assessment, not edits. Detect this and say so in the rewrite. [F5, F51]
 14. Ask for independent tool calls to be batched in one response. [F51]
-15. Never ask the model to write out its internal reasoning in the response; that can be declined as `reasoning_extraction`. A short explanation of the answer, or a summary of what was done, is fine. [O55, F5]
+15. Keep the final report short: one line on its length, and leave out restating the plan or listing what stayed unchanged. Output is the most expensive part of a run. [delegation.md]
 16. Preserve every concrete detail from the original: paths, names, errors, numbers, language.
 17. Tasks that draw on several sources or apps (mail, Jira/Confluence, documents, spreadsheets, CRM): add one line telling the model to first look through the relevant sources, including ones the task does not name, and only then change anything. [O55]
 
 ## Anti-patterns to strip from the original
 
-CRITICAL / MUST / ALWAYS caps; "if in doubt, use [tool]"; long lists of banned behaviours; "double-check" or "verify your work" lines; "first think about A, then B, then C" ladders; "think carefully / thoroughly / step by step before answering"; "keep progress text brief" or anti-formatting blocks (Fable 5.1 already under-formats); "show your thinking"; "only report high-severity issues" in reviews (taken literally, filter afterwards instead); token-budget countdowns.
+CRITICAL / MUST / ALWAYS caps; "if in doubt, use [tool]"; long lists of banned behaviours; "double-check" or "verify your work" lines; "first think about A, then B, then C" ladders; "think carefully / thoroughly / step by step before answering"; "show your thinking"; "only report high-severity issues" in reviews (taken literally, filter afterwards instead); token-budget countdowns.
 
 ## Before and after (verbatim from the docs)
 

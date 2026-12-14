@@ -1,6 +1,6 @@
 # Fable 5.2 overlay
 
-Apply this on top of `rules.md` when the model running the rewrite is `claude-fable-5-2` / `claude-mythos-5-2`, or the original names Fable 5.2 as its target. Where the two conflict, this file wins.
+Apply this on top of `rules.md` and `delegation.md` when the model running the rewrite is `claude-fable-5-2` / `claude-mythos-5-2`, or the original names Fable 5.2 as its target. Where the two conflict, this file wins.
 
 Source: F52 = https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
 
@@ -9,7 +9,7 @@ Fable 5.2 follows instructions closely and literally: style rules, approval rule
 ## Strip from the original
 
 - Lines asking it to think less or answer without deliberating. They no longer work at `medium` and above (effort is the only control).
-- Lines asking it to delegate, use subagents, or have its work reviewed by a subagent, unless the user asked for that themselves. Never add them.
+- Lines asking it to delegate, use subagents, or have its work reviewed by a subagent, unless the user asked for that themselves. Add delegation only where `delegation.md` lever 1 or 2 applies, written as a limit on one named part ("only the search across the logs goes to one subagent on Sonnet"), never as general encouragement to delegate: Fable takes such lines literally and spawns more.
 - Token budgets or countdowns written into the prompt. A large budget makes it spend more.
 - "Treat that answer as done / don't revisit earlier answers". It then stops pointing out its own mistakes.
 - Hard style limits ("max 20 words per sentence", "one instruction per sentence"). Followed so closely that prose turns choppy. One line on length stays.
