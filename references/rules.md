@@ -2,7 +2,7 @@
 
 These are the base rules for every model. One overlay is applied on top (`claude-5.md`, `fable-5-2.md` or `astra-6-3.md`, see SKILL.md) and wins where they conflict. `delegation.md` always applies as well. Most sources below are Anthropic's; the rules they back hold for GPT-6.3 Astra too (see `astra-6-3.md`).
 
-Sources: BP = claude-prompting-best-practices, O55 = prompting-claude-opus-5-5, F51 = prompting-claude-fable-5-1, F5 = prompting-claude-fable-5, O5 = prompting-claude-opus-5 (all under https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/), CC = https://code.claude.com/docs/en/best-practices.
+Sources: BP = claude-prompting-best-practices, O56 = prompting-claude-opus-5-6, S56 = prompting-claude-sonnet-5-6, O55 = prompting-claude-opus-5-5, F51 = prompting-claude-fable-5-1, F5 = prompting-claude-fable-5, O5 = prompting-claude-opus-5 (all under https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/), CC = https://code.claude.com/docs/en/best-practices.
 
 ## What the rewrite is
 

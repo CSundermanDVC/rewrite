@@ -6,7 +6,7 @@ The base rules come from Anthropic's prompting guides (sources in `references/ru
 
 | Running model | Overlay | Header |
 |---|---|---|
-| Claude Opus 5.5 and other Claude 5 models | `references/claude-5.md` | `Rewritten prompt (Claude 5):` |
+| Claude Opus 5.6, Sonnet 5.6 and other Claude 5 models | `references/claude-5.md` | `Rewritten prompt (Claude 5):` |
 | Claude Fable 5.2 | `references/fable-5-2.md` | `Rewritten prompt (Fable 5.2):` |
 | GPT-6.3 Astra in Codex | `references/astra-6-3.md` (from OpenAI's GPT-6 and GPT-6.3 guides) | `Rewritten prompt (Astra 6.3):` |
 

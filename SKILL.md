@@ -1,6 +1,6 @@
 ---
 name: rewrite
-description: Use when the user invokes /rewrite (or $rewrite in Codex) with a task, or asks to optimize, improve, or restructure a prompt before running it on Claude Opus 5.5, Fable 5.2, the Claude 5 family, or GPT-6.3 Astra. Rewrites the prompt for the running model and shapes the run to spend as little of the user's usage limits as the task allows.
+description: Use when the user invokes /rewrite (or $rewrite in Codex) with a task, or asks to optimize, improve, or restructure a prompt before running it on Claude Opus 5.6, Sonnet 5.6, Fable 5.2, the Claude 5 family, or GPT-6.3 Astra. Rewrites the prompt for the running model and shapes the run to spend as little of the user's usage limits as the task allows.
 argument-hint: <your prompt>
 ---
 
